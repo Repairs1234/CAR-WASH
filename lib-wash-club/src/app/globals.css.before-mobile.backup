@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+:root {
+  --background: #F3F9FF;
+  --foreground: #12304F;
+
+  --navy: #003B78;
+  --sky-blue: #009FE8;
+  --aqua: #16D4E8;
+  --sunshine: #FFD323;
+  --white: #FFFFFF;
+  --soft-blue: #E8F5FF;
+  --border: #D7EAF7;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  min-height: 100%;
+  background: var(--background);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* L.I.B WASH CLUB visual redesign */
+
+.lib-app {
+  background: var(--background);
+}
+
+.lib-sidebar {
+  background: linear-gradient(165deg, #003B78 0%, #07569B 65%, #087FC1 100%);
+  box-shadow: 5px 0 24px rgba(0, 59, 120, 0.12);
+}
+
+.lib-sidebar h1 {
+  color: #FFFFFF;
+}
+
+.lib-content {
+  min-width: 0;
+}
+
+.lib-page-header {
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.lib-page-header h2 {
+  color: var(--navy);
+  font-weight: 800;
+}
+
+.lib-brand-card {
+  position: relative;
+  overflow: hidden;
+  color: #FFFFFF;
+  background: linear-gradient(115deg, #003B78 0%, #087FC1 58%, #16D4E8 100%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 12px 30px rgba(0, 91, 150, 0.16);
+}
+
+.lib-brand-card img {
+  max-width: 100%;
+  border-radius: 12px;
+  background: #FFFFFF;
+  padding: 8px;
+}
+
+.lib-address {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 10px;
+  padding: 9px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.lib-primary-button {
+  background: var(--sunshine);
+  color: var(--navy);
+  box-shadow: 0 4px 12px rgba(0, 35, 75, 0.16);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lib-primary-button:hover {
+  background: #FFE36A;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 16px rgba(0, 35, 75, 0.2);
+}
+
+.lib-stat-card {
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--sky-blue);
+  border-radius: 16px;
+  background: #FFFFFF;
+  box-shadow: 0 5px 18px rgba(0, 59, 120, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lib-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0, 59, 120, 0.11);
+}
+
+
+/* Navigation buttons */
+
+.lib-nav-button {
+  width: 100%;
+  border: 1px solid transparent;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.lib-nav-active {
+  background: linear-gradient(100deg, #16D4E8, #70EAF0);
+  color: #003B78;
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.15);
+}
+
+.lib-nav-inactive {
+  background: rgba(0, 35, 75, 0.3);
+  color: #EAF7FF;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.lib-nav-inactive:hover {
+  background: rgba(22, 212, 232, 0.2);
+  border-color: rgba(22, 212, 232, 0.5);
+  color: #FFFFFF;
+  transform: translateX(3px);
+}
+
+
+/* Professional tables and forms */
+
+@media screen {
+  .lib-content table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .lib-content thead {
+    background: #E8F5FF;
+    color: var(--navy);
+  }
+
+  .lib-content thead th {
+    padding: 14px 12px;
+    font-weight: 700;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  .lib-content tbody td {
+    padding: 13px 12px;
+    border-bottom: 1px solid #EAF2F8;
+    color: #29445F;
+  }
+
+  .lib-content tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .lib-content tbody tr:hover {
+    background: #F3F9FF;
+  }
+
+  .lib-content input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="submit"]):not([type="button"]),
+  .lib-content select,
+  .lib-content textarea {
+    width: 100%;
+    background-color: #FFFFFF;
+    color: #12304F;
+    border: 1px solid #C7DFEF;
+    border-radius: 10px;
+    padding: 12px 14px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .lib-content input::placeholder,
+  .lib-content textarea::placeholder {
+    color: #91A8BA;
+  }
+
+  .lib-content input:focus,
+  .lib-content select:focus,
+  .lib-content textarea:focus {
+    border-color: var(--sky-blue);
+    box-shadow: 0 0 0 3px rgba(0, 159, 232, 0.14);
+  }
+
+  .lib-content label {
+    color: var(--navy);
+    font-weight: 600;
+  }
+}
+
